@@ -1,0 +1,163 @@
+---
+title: 概覽
+sidebar:
+  order: 1
+---
+
+import { FileTree, LinkCard, Aside } from '@astrojs/starlight/components';
+import StaticImage from '../../../../../shared/ui/static-image/StaticImage.astro';
+
+**Feature-Sliced Design**（FSD）是一套用於建構前端應用程式的架構方法論。簡單來說，它是一組組織程式碼的規則與慣例。這套方法論的主要目標，是讓專案在面對不斷變動的商業需求時，依然容易理解且維持穩定。
+
+FSD 不只是規範，也是一套工具鏈。我們有可用來檢查專案架構的 [linter][ext-steiger]、可透過 CLI 或 IDE 使用的[資料夾產生器][ext-tools]，以及豐富的範例庫。
+
+## 適合我嗎？ \{#is-it-right-for-me\}
+
+FSD 可以套用在任何規模的專案與團隊。若你的專案符合下列條件，就很適合採用：
+
+- 你正在做**前端**開發（網頁、行動端、桌面端等 UI）
+- 你正在開發的是**應用程式**，而不是函式庫
+
+就這兩點！你使用的程式語言、UI 框架或狀態管理工具都不受限制。你也可以漸進式導入 FSD，在 monorepo 中使用，或把應用程式拆成多個套件，分別在各套件內實作 FSD，以支援更大規模的開發。
+
+如果你目前已經有一套架構，並在考慮是否切換到 FSD，請先確認現有架構是否真的已經在團隊中**造成困擾**。例如：專案已經變得太龐大、相依關係過於複雜，導致新功能難以有效率地交付；或你預期會有許多新成員加入團隊。若現有架構運作良好，也許不一定要更換；但若你決定要遷移，可參考 [Migration][migration] 章節。
+
+## 基本範例 \{#basic-example\}
+
+以下是一個套用 FSD 的簡單專案：
+
+<FileTree>
+
+- app/
+- pages/
+- shared/
+
+</FileTree>
+
+這些頂層資料夾稱為 _layers_。我們再往下看：
+
+<FileTree>
+
+- app/
+  - routes/
+  - analytics/
+- pages/
+  - home/
+  - article-reader/
+    - ui/
+    - api/
+  - setings/
+- shared/
+  - ui/
+  - api/
+
+</FileTree>
+
+`📂 pages` 裡的資料夾稱為 _slices_。它們會依業務領域切分該 layer（這個例子是依頁面切分）。
+
+`📂 app`、`📂 shared` 與 `📂 pages/article-reader` 裡的資料夾稱為 _segments_。它們會依技術目的（也就是程式碼用途區分 _slice_（或 layer）。
+
+## 概念 \{#concepts\}
+
+Layers、slices 與 segments 會形成像這樣的結構：
+
+<figure>
+    <StaticImage
+        path="/img/visual_schema.jpg"
+        alt="Hierarchy of FSD concepts, described below"
+    />
+
+   <figcaption style={{ fontStyle: "italic", fontSize: "0.9em" }}>
+      <p>上圖可看到三個支柱，從左到右分別是「Layers」、「Slices」、「Segments」。</p>
+      <p>「Layers」支柱由上到下有七個區塊，分別為「app」、「processes」、「pages」、「widgets」、「features」、「entities」、「shared」。「processes」被劃掉。「entities」區塊連到第二個支柱「Slices」，表示第二個支柱是「entities」的內容。</p>
+      <p>「Slices」支柱由上到下有三個區塊，分別為「user」、「post」、「comment」。「post」區塊同樣連到第三個支柱「Segments」，表示那是「post」的內容。</p>
+      <p>「Segments」支柱由上到下有三個區塊，分別為「ui」、「model」、「api」。</p>
+   </figcaption>
+</figure>
+
+### Layers \{#layers\}
+
+Layers 在所有 FSD 專案中是標準化的。你不一定要全部都用到，但名稱很重要。目前共有七個 layers（由上而下）：
+
+1. **App** — 讓應用程式運作的一切：路由、入口點、全域樣式、providers。
+2. **Processes**（已棄用）— 複雜的跨頁面流程。
+3. **Pages** — 完整頁面，或巢狀路由中頁面的主要部分。
+4. **Widgets** — 大型、可自我封裝的功能或 UI 區塊，通常可交付完整使用情境。
+5. **Features** — 可 _重複使用_ 的產品功能實作，也就是能為使用者帶來商業價值的操作。
+6. **Entities** — 專案處理的業務實體，例如 `user` 或 `product`。
+7. **Shared** — 可重複使用的，特別是與專案／業務細節解耦的部分（但不一定只限於此）。
+
+<Aside type="caution">
+
+和其他 layers 不同，**App** 與 **Shared** 這兩個 layers 沒有 slices，而是直接切成 segments。
+
+但其餘 layers — **Entities**、**Features**、**Widgets**、**Pages** — 都維持先建立 slices、再於其中建立 segments 的結構。
+
+</Aside>
+Layer 的核心規則是：某個 layer 的模組，只能認識並匯入「嚴格位於其下方」的 layers。
+
+### Slices \{#slices\}
+
+接下來是 slices，它們會依業務領域切分程式碼。名稱可自行決定，數量也可依需求建立。透過把邏輯相關的模組放在一起，slices 能讓程式碼更容易理解與導覽。
+
+Slices 不能依賴同一 layer 的其他 slices，這有助於達成高內聚、低耦合。
+
+### Segments \{#segments\}
+
+Slices，以及 App 與 Shared 這兩個 layers，都是由 segments 組成。Segments 會依用途分組程式碼。Segment 名稱沒有硬性規範，但常見用途通常會使用以下命名：
+
+- `ui` — 與 UI 呈現有關的一切：UI 元件、日期格式化、樣式等。
+- `api` — 與後端互動：請求函式、資料型別、mapper 等。
+- `model` — 資料模型：schema、interface、store 與商業邏輯。
+- `lib` — 該 slice 內其他模組會用到的共用程式碼。
+- `config` — 設定檔與 feature flags。
+
+這些 segments 對多數 layers 通常已經足夠。一般來說你會比較常在 Shared 或 App 自訂 segment，但這不是硬性規定。
+
+## 優點 \{#advantages\}
+
+- **一致性**
+  由於結構標準化，專案會更一致，也更有利於新成員加入團隊時快速上手。
+
+- **面對變更與重構的穩定性**
+  某個 layer 的模組不能依賴同一 layer 或上層的模組。
+  這讓你可以進行隔離式修改，降低對整個應用程式造成非預期影響的風險。
+
+- **可控的邏輯重用**
+  依 layer 不同，你可以讓程式碼偏向高度重用，或偏向在地化使用。
+  這能在 **DRY** 原則與實務彈性之間取得平衡。
+
+- **貼近業務與使用者需求**
+  應用程式依業務領域切分，且鼓勵使用業務語彙命名。你不必先完全理解專案其他不相關部分，也能進行有價值的產品開發。
+
+## 漸進式導入 \{#incremental-adoption\}
+
+如果你有既有程式碼庫想遷移到 FSD，我們建議以下策略。這套方式在我們自己的遷移經驗中很實用。
+
+1. 先逐步調整 App 與 Shared，逐模組建立基礎。
+
+2. 先用較粗粒度方式，把既有 UI 分散到 Widgets 與 Pages，即使其中仍有違反 FSD 規則的相依也沒關係。
+
+3. 再逐步修正匯入規則違反，並萃取 Entities，必要時再進一步萃取 Features。
+
+建議在重構期間避免再新增大型實體，或只挑選專案局部區域進行重構。
+
+## 下一步 \{#next-steps\}
+
+<LinkCard
+  title="想更完整掌握 FSD 的思維方式？"
+  href="/zh-tw/docs/get-started/tutorial"
+  description="查看教學（Tutorial）"
+/>
+
+<LinkCard
+  title="有問題嗎？"
+  href="https://t.me/feature_sliced"
+  description="歡迎到 Telegram 社群詢問並取得協助"
+/>
+
+[tutorial]: /zh-tw/docs/get-started/tutorial
+[migration]: /zh-tw/docs/guides/migration/from-custom
+[ext-steiger]: https://github.com/feature-sliced/steiger
+[ext-tools]: https://github.com/feature-sliced/awesome?tab=readme-ov-file#tools
+[ext-telegram]: https://t.me/feature_sliced

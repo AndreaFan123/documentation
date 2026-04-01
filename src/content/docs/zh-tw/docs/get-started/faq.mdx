@@ -1,0 +1,69 @@
+---
+title: 常見問題
+sidebar:
+  order: 20
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside>
+
+你可以在 [Telegram 聊天室][telegram]、[Discord 社群][discord] 與 [GitHub Discussions][github-discussions] 提問。
+
+</Aside>
+
+### 有相關工具或 Linter（程式碼檢查器）嗎？
+
+有！我們有一個名為 [Steiger][ext-steiger] 的 Linter，專門用來檢查專案架構是否符合規範；另外也有可透過 CLI 或 IDE 使用的[檔案結構產生器][ext-tools]。
+
+### 頁面的佈局（Layout/Template）應該放在哪裡？
+
+如果你只需要純 UI 標記（Markup）的版型，可以放在 `shared/ui`。但如果版型需要使用到更高層級的能力，有幾種建議做法：
+
+- 或許你不需要全域 Layout？ 如果版型只有幾行程式碼，與其過度抽象化，直接在各個頁面複製貼上可能更簡單合理。
+- 如果確實需要 Layout：可以將其拆解為獨立的 Widgets 或 Pages，接著在 App 層 的路由配置中進行組合。使用「巢狀路由（Nested Routes）」也是一個很好的實作方式。
+
+### Feature 和 Entity 有什麼區別？
+
+_實體 (Entity)_ 代表應用程式處理的「現實世界概念」。_功能 (feature)_ 是提供給使用者、具備實際價值的「互動行為」，也就是使用者想要對「實體」進行的操作。
+
+更多資訊與範例請參考 [slices][reference-entities]
+
+### 可以把 Pages / Features / Entities 互相巢狀嵌入嗎？
+
+可以，但這種嵌入（Composition）應該發生在更高層級的 Layers 中。例如，在一個 Widget 內，你可以同時匯入兩個 Features，並將其中一個 Feature 以 props 或 children 的方式傳遞給另一個 Feature。
+
+你不能在一個 Feature 內部直接匯入另一個 Feature，因為這會違反 [Layers 的匯入規則（禁止橫向依賴）][import-rule-layers]。
+
+### 那跟 Atomic Design（原子設計）的關係呢？
+
+目前 FSD 方法論既不要求、也不禁止你同時使用 Atomic Design。
+
+例如，Atomic Design 可以[非常完美地應用](https://t.me/feature_sliced/1653)在各個模組內部的 `ui` Segment 中。
+
+### 有推薦的 FSD 資源或文章嗎？
+
+有！https://github.com/feature-sliced/awesome
+
+### 為什麼我需要使用 Feature-Sliced Design？
+
+它能幫助你與團隊更快地掌握專案中「核心價值」所在的區塊。標準化的架構有助於新成員快速上手，並減少團隊內部對於「程式碼該放哪裡」的無謂爭議。更多細節請參考[開發動機]([motivation])頁面。
+
+### 新手開發者也需要學習架構或方法論嗎？
+
+通常新手反而更需要。
+
+*當你一個人設計與開發時，往往覺得一切都在掌控之中；但只要開發中斷一段時間，或是團隊加入新血，結構混亂的問題通常就會開始浮現。*
+
+### 如何處理身分驗證（Authentication）情境？
+
+詳細答案請參考[這裡](/zh-tw/docs/guides/examples/auth)。
+
+[ext-steiger]: https://github.com/feature-sliced/steiger
+[ext-tools]: https://github.com/feature-sliced/awesome?tab=readme-ov-file#tools
+[import-rule-layers]: /zh-tw/docs/reference/layers#import-rule-on-layers
+[reference-entities]: /zh-tw/docs/reference/layers#entities
+[motivation]: /zh-tw/docs/about/motivation
+[telegram]: https://t.me/feature_sliced
+[discord]: https://discord.gg/S8MzWTUsmp
+[github-discussions]: https://github.com/feature-sliced/documentation/discussions

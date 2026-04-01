@@ -24,6 +24,7 @@ export default defineConfig({
         "/ja": "/ja/docs/get-started/overview",
         "/vi": "/vi/docs/get-started/overview",
         "/zh": "/zh/docs/get-started/overview",
+        "/zh-tw": "/zh-tw/docs/get-started/overview",
     },
     markdown: {
         // @ts-ignore
@@ -134,6 +135,10 @@ export default defineConfig({
                 zh: {
                     label: "中文",
                 },
+                "zh-tw": {
+                    label: "繁體中文",
+                    lang: "zh-TW",
+                },
             },
             social: [
                 {
@@ -153,6 +158,7 @@ export default defineConfig({
                     translations: {
                         ru: "Начало работы",
                         ja: "はじめに",
+                        "zh-TW": "開始使用",
                     },
                     autogenerate: { directory: "docs/get-started" },
                 },
@@ -161,6 +167,7 @@ export default defineConfig({
                     translations: {
                         ru: "Гайды",
                         ja: "ガイド",
+                        "zh-TW": "指南",
                     },
                     items: [
                         {
@@ -168,6 +175,7 @@ export default defineConfig({
                             translations: {
                                 ru: "Примеры",
                                 ja: "例",
+                                "zh-TW": "範例",
                             },
                             autogenerate: { directory: "docs/guides/examples" },
                         },
@@ -177,6 +185,7 @@ export default defineConfig({
                                 ru: "Миграция",
                                 ja: "移行",
                                 uz: "Migratsiya",
+                                "zh-TW": "遷移",
                             },
                             autogenerate: {
                                 directory: "docs/guides/migration",
@@ -188,6 +197,7 @@ export default defineConfig({
                                 ru: "Технологии",
                                 ja: "技術",
                                 uz: "Texnologiya",
+                                "zh-TW": "技術",
                             },
                             autogenerate: { directory: "docs/guides/tech" },
                         },
@@ -197,6 +207,7 @@ export default defineConfig({
                                 ru: "Известные проблемы",
                                 ja: "コード臭いと問題",
                                 uz: "Muammolar",
+                                "zh-TW": "程式異味與議題",
                             },
                             autogenerate: { directory: "docs/guides/issues" },
                         },
@@ -207,6 +218,7 @@ export default defineConfig({
                     translations: {
                         ru: "Справочник",
                         ja: "参考書",
+                        "zh-TW": "參考",
                     },
                     autogenerate: { directory: "docs/reference" },
                 },
@@ -214,6 +226,7 @@ export default defineConfig({
                     label: "Resources",
                     translations: {
                         ru: "Ресурсы",
+                        "zh-TW": "資源",
                     },
                     items: [
                         {
@@ -229,6 +242,7 @@ export default defineConfig({
                     translations: {
                         ru: "О нас",
                         ja: "メソッドについて",
+                        "zh-TW": "關於",
                     },
                     items: [
                         {
@@ -245,6 +259,7 @@ export default defineConfig({
                             translations: {
                                 ru: "Понимание",
                                 ja: "理解",
+                                "zh-TW": "深入理解",
                             },
                             autogenerate: {
                                 directory: "docs/about/understanding",
@@ -256,6 +271,7 @@ export default defineConfig({
                             translations: {
                                 ru: "Продвижение",
                                 ja: "プロモート",
+                                "zh-TW": "推廣",
                             },
                             autogenerate: { directory: "docs/about/promote" },
                             collapsed: true,
